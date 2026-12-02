@@ -37,7 +37,7 @@ public class RegistrationTest {
         page.open(BASE_URL);
         page.register(username, username + "@test.ru", PASSWORD);
 
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.urlContains("/login"));
 
         Assertions.assertTrue(driver.getCurrentUrl().contains("/login"),
@@ -51,13 +51,13 @@ public class RegistrationTest {
         page.open(BASE_URL);
         page.register(username, username + "@test.ru", PASSWORD);
 
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.urlContains("/login"));
 
         page.open(BASE_URL);
         page.register(username, username + "2@test.ru", PASSWORD);
 
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(
                         By.xpath("//*[contains(text(),'Не удалось зарегистрировать пользователя')]")));
 

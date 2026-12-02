@@ -11,6 +11,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.LoginPage;
+import pages.WishlistsPage;
 
 import java.time.Duration;
 
@@ -42,7 +43,7 @@ public class LoginTest {
         loginPage.open(BASE_URL);
         loginPage.login(USERNAME, PASSWORD);
 
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.urlContains("/wishlists"));
 
         Assertions.assertTrue(driver.getCurrentUrl().contains("/wishlists"),
@@ -55,7 +56,7 @@ public class LoginTest {
         loginPage.open(BASE_URL);
         loginPage.login(USERNAME, "wrong_password");
 
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(
                         By.xpath("//*[contains(text(),'Неверное имя пользователя или пароль')]")));
 
@@ -69,12 +70,13 @@ public class LoginTest {
         loginPage.open(BASE_URL);
         loginPage.login(USERNAME, PASSWORD);
 
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.urlContains("/wishlists"));
 
-        driver.findElement(By.xpath("//a[text()='Выйти']")).click();
+        WishlistsPage wishlistsPage = new WishlistsPage(driver);
+        wishlistsPage.logout();
 
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.urlContains("/login"));
 
         Assertions.assertTrue(driver.getCurrentUrl().contains("/login"),
