@@ -72,6 +72,23 @@ public class WishlistTest {
     }
 
     @Test
+    public void createListWithDescriptionShowsDescriptionOnCard() {
+        WishlistsPage wishlistsPage = loginAndOpenWishlists();
+        String name = "qaui_" + System.currentTimeMillis();
+        String description = "Описание списка " + name;
+
+        wishlistsPage.createList(name, description);
+
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.visibilityOfElementLocated(
+                        wishlistsPage.listCardDescription(name, description)));
+
+        Assertions.assertFalse(driver.findElements(
+                        wishlistsPage.listCardDescription(name, description)).isEmpty(),
+                "Описание должно отображаться на карточке созданного списка");
+    }
+
+    @Test
     public void createListWithEmptyNameIsBlocked() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists();
 
@@ -98,4 +115,5 @@ public class WishlistTest {
         Assertions.assertTrue(driver.findElements(wishlistsPage.listCard(name)).isEmpty(),
                 "После удаления карточка списка должна исчезнуть");
     }
+
 }

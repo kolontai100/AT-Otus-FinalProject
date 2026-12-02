@@ -14,6 +14,7 @@ public class WishlistsPage {
     private final By createListButton = By.xpath("//button[text()='Создать новый список']");
     private final By modal = By.cssSelector(".modal.show");
     private final By nameInputInModal = By.cssSelector(".modal input[type='text']");
+    private final By descriptionInputInModal = By.cssSelector(".modal textarea");
     private final By submitButtonInModal = By.cssSelector(".modal button[type='submit']");
 
     public WishlistsPage(WebDriver driver) {
@@ -39,8 +40,15 @@ public class WishlistsPage {
     }
 
     public void createList(String name) {
+        createList(name, "");
+    }
+
+    public void createList(String name, String description) {
         openCreateModal();
         driver.findElement(nameInputInModal).sendKeys(name);
+        if (!description.isEmpty()) {
+            driver.findElement(descriptionInputInModal).sendKeys(description);
+        }
         submitModal();
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.invisibilityOfElementLocated(modal));
@@ -48,6 +56,13 @@ public class WishlistsPage {
 
     public By listCard(String name) {
         return By.xpath("//div[contains(@class,'card-title') and contains(text(),'" + name + "')]");
+    }
+
+    public By listCardDescription(String name, String description) {
+        return By.xpath(
+                "//div[contains(@class,'card-title') and contains(text(),'" + name + "')]"
+                        + "/following-sibling::p[contains(@class,'card-text') and contains(text(),'"
+                        + description + "')]");
     }
 
     public void deleteList(String name) {
