@@ -71,6 +71,38 @@ public class GiftPage {
         driver.findElement(deleteListButton).click();
     }
 
+    public By reserveButton(String giftName) {
+        return By.xpath(
+                "//div[contains(@class,'card-body')][.//div[contains(@class,'card-title')"
+                        + " and contains(text(),'" + giftName + "')]]"
+                        + "//button[text()='Зарезервировать']");
+    }
+
+    public By unreserveButton(String giftName) {
+        return By.xpath(
+                "//div[contains(@class,'card-body')][.//div[contains(@class,'card-title')"
+                        + " and contains(text(),'" + giftName + "')]]"
+                        + "//button[text()='Снять резерв']");
+    }
+
+    public By reservedMark() {
+        return By.xpath("//small[text()='Подарок зарезервирован']");
+    }
+
+    public void reserveGift(String giftName) {
+        By button = reserveButton(giftName);
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.visibilityOfElementLocated(button));
+        driver.findElement(button).click();
+    }
+
+    public void unreserveGift(String giftName) {
+        By button = unreserveButton(giftName);
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.visibilityOfElementLocated(button));
+        driver.findElement(button).click();
+    }
+
     public By giftCard(String name) {
         return By.xpath("//div[contains(@class,'card-title') and contains(text(),'" + name + "')]");
     }
