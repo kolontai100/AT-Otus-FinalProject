@@ -28,6 +28,21 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Вход под несуществующим пользователем - ошибка")
+    public void loginWithNonExistentUserShowsError() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.open(config.baseUrl());
+        loginPage.login("nosuchuser_" + System.currentTimeMillis(), "wrong_password");
+
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.visibilityOfElementLocated(
+                        loginPage.errorText("Неверное имя пользователя или пароль")));
+
+        Assertions.assertTrue(driver.getCurrentUrl().contains("/login"),
+                "При входе несуществующего пользователя вход не должен выполняться");
+    }
+
+    @Test
     @DisplayName("Вход с неверным паролем - ошибка")
     public void loginWithWrongPasswordShowsError() {
         LoginPage loginPage = new LoginPage(driver);

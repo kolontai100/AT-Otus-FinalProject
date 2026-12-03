@@ -61,4 +61,16 @@ public class RegistrationTest extends BaseTest {
         Assertions.assertTrue(driver.getCurrentUrl().contains("/register"),
                 "Пустая форма не должна отправляться");
     }
+
+    @Test
+    @DisplayName("Регистрация с некорректным email заблокирована")
+    public void registrationWithInvalidEmailIsBlocked() {
+        String username = "qaui_" + System.currentTimeMillis();
+        RegistrationPage page = new RegistrationPage(driver);
+        page.open(config.baseUrl());
+        page.register(username, username + "@test", PASSWORD);
+
+        Assertions.assertTrue(driver.getCurrentUrl().contains("/register"),
+                "Форма с некорректным email не должна отправляться");
+    }
 }
