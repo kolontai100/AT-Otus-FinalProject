@@ -6,7 +6,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -18,7 +17,7 @@ public class RegistrationTest {
 
     private WebDriver driver;
     private static final String BASE_URL = System.getProperty("baseUrl", "https://wishlist.otus.kartushin.su");
-    private static final String PASSWORD = "Test1234";
+    private static final String PASSWORD = "QATest1234";
 
     @BeforeEach
     public void setUp() {
@@ -59,7 +58,7 @@ public class RegistrationTest {
 
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(
-                        By.xpath("//*[contains(text(),'Не удалось зарегистрировать пользователя')]")));
+                        page.errorText("Не удалось зарегистрировать пользователя")));
 
         Assertions.assertTrue(driver.getCurrentUrl().contains("/register"),
                 "При занятом имени регистрация не должна выполняться");

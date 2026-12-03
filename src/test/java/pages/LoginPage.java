@@ -23,6 +23,10 @@ public class LoginPage {
         driver.findElement(submitButton).click();
     }
 
+    public By errorText(String text) {
+        return By.xpath("//*[contains(normalize-space(.),'" + text + "')]");
+    }
+
     public void login(String username, String password) {
         driver.findElement(usernameInput).sendKeys(username);
         driver.findElement(passwordInput).sendKeys(password);

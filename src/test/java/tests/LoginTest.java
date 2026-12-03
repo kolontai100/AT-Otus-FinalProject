@@ -6,7 +6,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -58,7 +57,7 @@ public class LoginTest {
 
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(
-                        By.xpath("//*[contains(text(),'Неверное имя пользователя или пароль')]")));
+                        loginPage.errorText("Неверное имя пользователя или пароль")));
 
         Assertions.assertTrue(driver.getCurrentUrl().contains("/login"),
                 "При неверном пароле вход не должен выполняться");

@@ -24,6 +24,10 @@ public class RegistrationPage {
         driver.findElement(submitButton).click();
     }
 
+    public By errorText(String text) {
+        return By.xpath("//*[contains(normalize-space(.),'" + text + "')]");
+    }
+
     public void register(String username, String email, String password) {
         driver.findElement(usernameInput).sendKeys(username);
         driver.findElement(emailInput).sendKeys(email);
