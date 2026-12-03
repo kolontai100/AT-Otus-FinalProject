@@ -65,6 +65,14 @@ public class WishlistsPage {
                         + description + "')]");
     }
 
+    public void openListDetail(String name) {
+        By viewLink = By.xpath(
+                "//div[contains(@class,'card')][.//div[contains(@class,'card-title')"
+                        + " and contains(text(),'" + name + "')]]"
+                        + "//a[contains(@href,'/wishlists/')]");
+        driver.findElement(viewLink).click();
+    }
+
     public void deleteList(String name) {
         By deleteButton = By.xpath(
                 "//div[contains(@class,'card')][.//div[contains(@class,'card-title')"
