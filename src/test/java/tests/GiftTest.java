@@ -1,6 +1,7 @@
 package tests;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -12,9 +13,11 @@ import pages.WishlistsPage;
 
 import java.time.Duration;
 
+@DisplayName("Подарки")
 public class GiftTest extends BaseTest {
 
     @Test
+    @DisplayName("Добавление подарка - карточка появляется")
     public void addGiftShowsCard() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
@@ -38,6 +41,7 @@ public class GiftTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Подарок без цены и ссылок - ошибка")
     public void addGiftWithEmptyOptionalFieldsShowsError() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
@@ -64,6 +68,7 @@ public class GiftTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Подарок с пустым именем заблокирован")
     public void addGiftWithEmptyNameIsBlocked() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
@@ -84,6 +89,7 @@ public class GiftTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Несуществующий список - ошибка загрузки")
     public void openNonexistentWishlistShowsError() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         wishlistsPage.open(config.baseUrl());
@@ -106,6 +112,7 @@ public class GiftTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Удаление списка с детальной страницы")
     public void deleteListFromDetailRemovesList() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();

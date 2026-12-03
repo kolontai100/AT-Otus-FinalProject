@@ -1,6 +1,7 @@
 package tests;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -9,9 +10,11 @@ import pages.WishlistsPage;
 
 import java.time.Duration;
 
+@DisplayName("Резервирование")
 public class ReserveTest extends BaseTest {
 
     @Test
+    @DisplayName("Резерв подарка - состояние зарезервировано")
     public void reserveGiftShowsReservedState() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
@@ -39,6 +42,7 @@ public class ReserveTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Снятие резерва возвращает кнопку")
     public void unreserveGiftReturnsActionButton() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
@@ -69,6 +73,7 @@ public class ReserveTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Резерв сохраняется после перезагрузки")
     public void reservedStatePersistsAfterReload() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();

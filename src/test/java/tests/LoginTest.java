@@ -1,6 +1,7 @@
 package tests;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -9,9 +10,11 @@ import pages.WishlistsPage;
 
 import java.time.Duration;
 
+@DisplayName("Авторизация")
 public class LoginTest extends BaseTest {
 
     @Test
+    @DisplayName("Успешный вход зарегистрированного пользователя")
     public void successfulLogin() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(config.baseUrl());
@@ -25,6 +28,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Вход с неверным паролем - ошибка")
     public void loginWithWrongPasswordShowsError() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(config.baseUrl());
@@ -39,6 +43,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Выход возвращает на страницу входа")
     public void logoutReturnsToLoginPage() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(config.baseUrl());
@@ -58,6 +63,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Пустая форма не отправляется")
     public void emptyFormDoesNotSubmit() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(config.baseUrl());

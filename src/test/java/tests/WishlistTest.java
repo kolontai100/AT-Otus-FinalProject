@@ -1,6 +1,7 @@
 package tests;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -8,9 +9,11 @@ import pages.WishlistsPage;
 
 import java.time.Duration;
 
+@DisplayName("Списки желаний")
 public class WishlistTest extends BaseTest {
 
     @Test
+    @DisplayName("Создание списка - карточка появляется")
     public void createListShowsCard() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String name = "qaui_" + System.currentTimeMillis();
@@ -25,6 +28,7 @@ public class WishlistTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Создание списка с описанием - описание на карточке")
     public void createListWithDescriptionShowsDescriptionOnCard() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String name = "qaui_" + System.currentTimeMillis();
@@ -42,6 +46,7 @@ public class WishlistTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Создание списка с пустым именем заблокировано")
     public void createListWithEmptyNameIsBlocked() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
 
@@ -53,6 +58,7 @@ public class WishlistTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Удаление списка убирает карточку")
     public void deleteListRemovesCard() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String name = "qaui_" + System.currentTimeMillis();

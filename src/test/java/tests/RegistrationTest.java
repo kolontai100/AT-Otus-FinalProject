@@ -1,6 +1,7 @@
 package tests;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -8,11 +9,13 @@ import pages.RegistrationPage;
 
 import java.time.Duration;
 
+@DisplayName("Регистрация")
 public class RegistrationTest extends BaseTest {
 
     private static final String PASSWORD = "QATest1234";
 
     @Test
+    @DisplayName("Успешная регистрация открывает экран входа")
     public void successfulRegistrationRedirectsToLogin() {
         String username = "qaui_" + System.currentTimeMillis();
         RegistrationPage page = new RegistrationPage(driver);
@@ -27,6 +30,7 @@ public class RegistrationTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Регистрация с занятым именем - ошибка")
     public void duplicateUsernameShowsError() {
         String username = "qaui_" + System.currentTimeMillis();
         RegistrationPage page = new RegistrationPage(driver);
@@ -48,6 +52,7 @@ public class RegistrationTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Пустая форма не отправляется")
     public void emptyFormDoesNotSubmit() {
         RegistrationPage page = new RegistrationPage(driver);
         page.open(config.baseUrl());
