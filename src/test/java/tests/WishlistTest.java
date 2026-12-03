@@ -19,6 +19,7 @@ public class WishlistTest extends BaseTest {
         String name = "qaui_" + System.currentTimeMillis();
 
         wishlistsPage.createList(name);
+        trackCreatedList(name);
 
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(wishlistsPage.listCard(name)));
@@ -35,6 +36,7 @@ public class WishlistTest extends BaseTest {
         String description = "Описание списка " + name;
 
         wishlistsPage.createList(name, description);
+        trackCreatedList(name);
 
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(

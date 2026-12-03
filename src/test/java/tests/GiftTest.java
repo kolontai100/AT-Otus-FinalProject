@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -22,6 +21,7 @@ public class GiftTest extends BaseTest {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
         wishlistsPage.createList(listName);
+        trackCreatedList(listName);
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(wishlistsPage.listCard(listName)));
 
@@ -36,8 +36,6 @@ public class GiftTest extends BaseTest {
 
         Assertions.assertFalse(driver.findElements(giftPage.giftCard(giftName)).isEmpty(),
                 "Созданный подарок должен появиться карточкой на странице списка");
-
-        giftPage.deleteList();
     }
 
     @Test
@@ -46,6 +44,7 @@ public class GiftTest extends BaseTest {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
         wishlistsPage.createList(listName);
+        trackCreatedList(listName);
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(wishlistsPage.listCard(listName)));
 
@@ -60,11 +59,6 @@ public class GiftTest extends BaseTest {
 
         Assertions.assertTrue(driver.findElements(giftPage.giftCard(giftName)).isEmpty(),
                 "Подарок без цены и ссылок не должен создаваться");
-
-        wishlistsPage.open(config.baseUrl());
-        new WebDriverWait(driver, Duration.ofSeconds(15))
-                .until(ExpectedConditions.visibilityOfElementLocated(wishlistsPage.listCard(listName)));
-        wishlistsPage.deleteList(listName);
     }
 
     @Test
@@ -73,6 +67,7 @@ public class GiftTest extends BaseTest {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
         wishlistsPage.createList(listName);
+        trackCreatedList(listName);
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(wishlistsPage.listCard(listName)));
 
@@ -83,9 +78,6 @@ public class GiftTest extends BaseTest {
 
         Assertions.assertTrue(giftPage.isModalDisplayed(),
                 "Модалка должна остаться открытой: пустое название не должно проходить");
-
-        driver.findElement(By.tagName("body")).sendKeys(Keys.ESCAPE);
-        giftPage.deleteList();
     }
 
     @Test

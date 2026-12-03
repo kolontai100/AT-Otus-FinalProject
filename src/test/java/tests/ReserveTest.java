@@ -19,6 +19,7 @@ public class ReserveTest extends BaseTest {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
         wishlistsPage.createList(listName);
+        trackCreatedList(listName);
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(wishlistsPage.listCard(listName)));
 
@@ -37,8 +38,6 @@ public class ReserveTest extends BaseTest {
 
         Assertions.assertFalse(driver.findElements(giftPage.unreserveButton(giftName)).isEmpty(),
                 "После резервирования кнопка должна смениться на Снять резерв");
-
-        giftPage.deleteList();
     }
 
     @Test
@@ -47,6 +46,7 @@ public class ReserveTest extends BaseTest {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
         wishlistsPage.createList(listName);
+        trackCreatedList(listName);
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(wishlistsPage.listCard(listName)));
 
@@ -68,8 +68,6 @@ public class ReserveTest extends BaseTest {
 
         Assertions.assertTrue(driver.findElements(giftPage.reservedMark()).isEmpty(),
                 "После снятия резерва подпись о резерве должна исчезнуть");
-
-        giftPage.deleteList();
     }
 
     @Test
@@ -78,6 +76,7 @@ public class ReserveTest extends BaseTest {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
         wishlistsPage.createList(listName);
+        trackCreatedList(listName);
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(wishlistsPage.listCard(listName)));
 
@@ -99,7 +98,5 @@ public class ReserveTest extends BaseTest {
 
         Assertions.assertFalse(driver.findElements(giftPage.unreserveButton(giftName)).isEmpty(),
                 "После перезагрузки страницы резерв должен сохраниться");
-
-        giftPage.deleteList();
     }
 }
