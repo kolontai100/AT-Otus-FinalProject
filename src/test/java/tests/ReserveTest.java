@@ -1,67 +1,19 @@
 package tests;
 
-import enums.WebDriverName;
-import factory.WebDriverFactory;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.GiftPage;
-import pages.LoginPage;
 import pages.WishlistsPage;
 
 import java.time.Duration;
 
-public class ReserveTest {
-
-    private WebDriver driver;
-    private static final String BASE_URL = System.getProperty("baseUrl", "https://wishlist.otus.kartushin.su");
-    private static final String USERNAME = System.getProperty("username");
-    private static final String PASSWORD = System.getProperty("password");
-
-    @BeforeEach
-    public void setUp() {
-        if (USERNAME == null || PASSWORD == null) {
-            throw new IllegalStateException(
-                    "Не заданы учётные данные тестового пользователя. Запусти тесты с параметрами "
-                            + "-Dusername=... -Dpassword=...");
-        }
-        driver = WebDriverFactory.create(WebDriverName.CHROME.name());
-    }
-
-    @AfterEach
-    public void tearDown() {
-        driver.quit();
-    }
-
-    private WishlistsPage loginAndOpenWishlists() {
-        LoginPage loginPage = new LoginPage(driver);
-
-        for (int attempt = 1; attempt <= 3; attempt++) {
-            try {
-                loginPage.open(BASE_URL);
-                loginPage.login(USERNAME, PASSWORD);
-
-                new WebDriverWait(driver, Duration.ofSeconds(15))
-                        .until(ExpectedConditions.urlContains("/wishlists"));
-
-                return new WishlistsPage(driver);
-            } catch (TimeoutException e) {
-                System.out.println("Попытка входа " + attempt + " не удалась, повторяю");
-            }
-        }
-
-        throw new IllegalStateException(
-                "Не удалось войти в систему за 3 попытки - вероятно, стенд недоступен");
-    }
+public class ReserveTest extends BaseTest {
 
     @Test
     public void reserveGiftShowsReservedState() {
-        WishlistsPage wishlistsPage = loginAndOpenWishlists();
+        WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
         wishlistsPage.createList(listName);
         new WebDriverWait(driver, Duration.ofSeconds(15))
@@ -88,7 +40,7 @@ public class ReserveTest {
 
     @Test
     public void unreserveGiftReturnsActionButton() {
-        WishlistsPage wishlistsPage = loginAndOpenWishlists();
+        WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
         wishlistsPage.createList(listName);
         new WebDriverWait(driver, Duration.ofSeconds(15))
@@ -118,7 +70,7 @@ public class ReserveTest {
 
     @Test
     public void reservedStatePersistsAfterReload() {
-        WishlistsPage wishlistsPage = loginAndOpenWishlists();
+        WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
         wishlistsPage.createList(listName);
         new WebDriverWait(driver, Duration.ofSeconds(15))

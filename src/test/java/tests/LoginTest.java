@@ -1,12 +1,7 @@
 package tests;
 
-import enums.WebDriverName;
-import factory.WebDriverFactory;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.LoginPage;
@@ -14,33 +9,13 @@ import pages.WishlistsPage;
 
 import java.time.Duration;
 
-public class LoginTest {
-
-    private WebDriver driver;
-    private static final String BASE_URL = System.getProperty("baseUrl", "https://wishlist.otus.kartushin.su");
-    private static final String USERNAME = System.getProperty("username");
-    private static final String PASSWORD = System.getProperty("password");
-
-    @BeforeEach
-    public void setUp() {
-        if (USERNAME == null || PASSWORD == null) {
-            throw new IllegalStateException(
-                    "Не заданы учётные данные тестового пользователя. Запусти тесты с параметрами "
-                            + "-Dusername=... -Dpassword=...");
-        }
-        driver = WebDriverFactory.create(WebDriverName.CHROME.name());
-    }
-
-    @AfterEach
-    public void tearDown() {
-        driver.quit();
-    }
+public class LoginTest extends BaseTest {
 
     @Test
     public void successfulLogin() {
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.open(BASE_URL);
-        loginPage.login(USERNAME, PASSWORD);
+        loginPage.open(config.baseUrl());
+        loginPage.login(config.username(), config.password());
 
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.urlContains("/wishlists"));
@@ -52,8 +27,8 @@ public class LoginTest {
     @Test
     public void loginWithWrongPasswordShowsError() {
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.open(BASE_URL);
-        loginPage.login(USERNAME, "wrong_password");
+        loginPage.open(config.baseUrl());
+        loginPage.login(config.username(), "wrong_password");
 
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(
@@ -66,8 +41,8 @@ public class LoginTest {
     @Test
     public void logoutReturnsToLoginPage() {
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.open(BASE_URL);
-        loginPage.login(USERNAME, PASSWORD);
+        loginPage.open(config.baseUrl());
+        loginPage.login(config.username(), config.password());
 
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.urlContains("/wishlists"));
@@ -85,7 +60,7 @@ public class LoginTest {
     @Test
     public void emptyFormDoesNotSubmit() {
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.open(BASE_URL);
+        loginPage.open(config.baseUrl());
         loginPage.submit();
 
         Assertions.assertTrue(driver.getCurrentUrl().contains("/login"),
