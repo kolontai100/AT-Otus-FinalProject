@@ -13,10 +13,11 @@ import pages.WishlistsPage;
 
 import java.time.Duration;
 
+import extension.RetryExtension;
 import listener.TestListener;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-@ExtendWith(TestListener.class)
+@ExtendWith({TestListener.class, RetryExtension.class})
 public abstract class BaseTest {
 
     protected WebDriver driver;
