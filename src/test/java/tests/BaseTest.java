@@ -82,7 +82,7 @@ public abstract class BaseTest {
 
                 return new WishlistsPage(driver);
             } catch (TimeoutException e) {
-                System.out.println("Попытка входа " + attempt + " не удалась, повторяю");
+                log.warn("Попытка входа {} не удалась, повторяю", attempt);
             }
         }
 

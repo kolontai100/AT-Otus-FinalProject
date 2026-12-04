@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.GiftPage;
@@ -16,7 +15,7 @@ import java.time.Duration;
 public class GiftTest extends BaseTest {
 
     @Test
-    @DisplayName("Добавление подарка - карточка появляется")
+    @DisplayName("Добавление подарка с заполнением всех полей")
     public void addGiftShowsCard() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
@@ -39,8 +38,8 @@ public class GiftTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Подарок без цены и ссылок - ошибка")
-    public void addGiftWithEmptyOptionalFieldsShowsError() {
+    @DisplayName("Добавление подарка только с обязательными полями")
+    public void addGiftWithRequiredFieldsOnly() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
         wishlistsPage.createList(listName);
@@ -54,15 +53,14 @@ public class GiftTest extends BaseTest {
         giftPage.addGift(giftName, "Описание подарка " + giftName, "", "", "");
 
         new WebDriverWait(driver, Duration.ofSeconds(15))
-                .until(ExpectedConditions.visibilityOfElementLocated(
-                        giftPage.errorText("Не удалось добавить подарок")));
+                .until(ExpectedConditions.visibilityOfElementLocated(giftPage.giftCard(giftName)));
 
-        Assertions.assertTrue(driver.findElements(giftPage.giftCard(giftName)).isEmpty(),
-                "Подарок без цены и ссылок не должен создаваться");
+        Assertions.assertFalse(driver.findElements(giftPage.giftCard(giftName)).isEmpty(),
+                "Подарок без цены и ссылок должен создаваться: поля необязательные");
     }
 
     @Test
-    @DisplayName("Подарок с пустым именем заблокирован")
+    @DisplayName("Добавление подарка с пустым названием")
     public void addGiftWithEmptyNameIsBlocked() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
@@ -87,20 +85,11 @@ public class GiftTest extends BaseTest {
         wishlistsPage.open(config.baseUrl());
 
         GiftPage giftPage = new GiftPage(driver);
-        for (int attempt = 1; attempt <= 3; attempt++) {
-            try {
-                giftPage.open(config.baseUrl(), "00000000-0000-0000-0000-000000000000");
-                new WebDriverWait(driver, Duration.ofSeconds(15))
-                        .until(ExpectedConditions.visibilityOfElementLocated(
-                                giftPage.errorText("Ошибка при загрузке списка желаний")));
-                return;
-            } catch (TimeoutException e) {
-                System.out.println("Попытка " + attempt + " не удалась, повторяю");
-            }
-        }
+        giftPage.open(config.baseUrl(), "00000000-0000-0000-0000-000000000000");
 
-        throw new IllegalStateException(
-                "Страница несуществующего списка не показала ошибку за 3 попытки - вероятно, стенд недоступен");
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.visibilityOfElementLocated(
+                        giftPage.errorText("Ошибка при загрузке списка желаний")));
     }
 
     @Test

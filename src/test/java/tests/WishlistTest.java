@@ -5,6 +5,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import pages.GiftPage;
 import pages.WishlistsPage;
 
 import java.time.Duration;
@@ -13,7 +14,7 @@ import java.time.Duration;
 public class WishlistTest extends BaseTest {
 
     @Test
-    @DisplayName("Создание списка - карточка появляется")
+    @DisplayName("Создание списка с обязательными полями")
     public void createListShowsCard() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String name = "qaui_" + System.currentTimeMillis();
@@ -29,7 +30,7 @@ public class WishlistTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Создание списка с описанием - описание на карточке")
+    @DisplayName("Создание списка с описанием")
     public void createListWithDescriptionShowsDescriptionOnCard() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String name = "qaui_" + System.currentTimeMillis();
@@ -48,7 +49,7 @@ public class WishlistTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Создание списка с пустым именем заблокировано")
+    @DisplayName("Создание списка с пустым именем")
     public void createListWithEmptyNameIsBlocked() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
 
@@ -60,7 +61,7 @@ public class WishlistTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Удаление списка убирает карточку")
+    @DisplayName("Удаление списка на странице Мои списки желаний")
     public void deleteListRemovesCard() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String name = "qaui_" + System.currentTimeMillis();
@@ -75,5 +76,26 @@ public class WishlistTest extends BaseTest {
 
         Assertions.assertTrue(driver.findElements(wishlistsPage.listCard(name)).isEmpty(),
                 "После удаления карточка списка должна исчезнуть");
+    }
+
+    @Test
+    @DisplayName("Удаление открытого списка")
+    public void deleteOpenedList() {
+        WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
+        String name = "qaui_" + System.currentTimeMillis();
+        wishlistsPage.createList(name);
+        trackCreatedList(name);
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.visibilityOfElementLocated(wishlistsPage.listCard(name)));
+
+        wishlistsPage.openListDetail(name);
+        GiftPage giftPage = new GiftPage(driver);
+        giftPage.deleteList();
+
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.urlToBe(config.baseUrl() + "/wishlists"));
+
+        Assertions.assertEquals(config.baseUrl() + "/wishlists", driver.getCurrentUrl(),
+                "После удаления списка пользователь должен вернуться на страницу списков");
     }
 }

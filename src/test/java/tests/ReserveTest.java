@@ -14,7 +14,7 @@ import java.time.Duration;
 public class ReserveTest extends BaseTest {
 
     @Test
-    @DisplayName("Резерв подарка - состояние зарезервировано")
+    @DisplayName("Резерв подарка")
     public void reserveGiftShowsReservedState() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
@@ -41,7 +41,7 @@ public class ReserveTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Снятие резерва возвращает кнопку")
+    @DisplayName("Снятие резерва")
     public void unreserveGiftReturnsActionButton() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();
@@ -71,7 +71,7 @@ public class ReserveTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Резерв сохраняется после перезагрузки")
+    @DisplayName("Сохранение резерва после перезагрузки страницы")
     public void reservedStatePersistsAfterReload() {
         WishlistsPage wishlistsPage = loginAndOpenWishlists(config.username(), config.password());
         String listName = "qaui_" + System.currentTimeMillis();

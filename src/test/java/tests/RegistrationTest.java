@@ -15,7 +15,7 @@ public class RegistrationTest extends BaseTest {
     private static final String PASSWORD = "QATest1234";
 
     @Test
-    @DisplayName("Успешная регистрация открывает экран входа")
+    @DisplayName("Успешная регистрация")
     public void successfulRegistrationRedirectsToLogin() {
         String username = "qaui_" + System.currentTimeMillis();
         RegistrationPage page = new RegistrationPage(driver);
@@ -30,7 +30,7 @@ public class RegistrationTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Регистрация с занятым именем - ошибка")
+    @DisplayName("Регистрация с занятым именем")
     public void duplicateUsernameShowsError() {
         String username = "qaui_" + System.currentTimeMillis();
         RegistrationPage page = new RegistrationPage(driver);
@@ -52,18 +52,18 @@ public class RegistrationTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Пустая форма не отправляется")
+    @DisplayName("Отправка пустой формы регистрации")
     public void emptyFormDoesNotSubmit() {
         RegistrationPage page = new RegistrationPage(driver);
         page.open(config.baseUrl());
         page.submit();
 
         Assertions.assertTrue(driver.getCurrentUrl().contains("/register"),
-                "Пустая форма не должна отправляться");
+                "После отправки пустой формы пользователь должен остаться на странице регистрации");
     }
 
     @Test
-    @DisplayName("Регистрация с некорректным email заблокирована")
+    @DisplayName("Регистрация с некорректным email")
     public void registrationWithInvalidEmailIsBlocked() {
         String username = "qaui_" + System.currentTimeMillis();
         RegistrationPage page = new RegistrationPage(driver);

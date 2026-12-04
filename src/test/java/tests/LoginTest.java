@@ -28,7 +28,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Вход под несуществующим пользователем - ошибка")
+    @DisplayName("Вход под несуществующим пользователем")
     public void loginWithNonExistentUserShowsError() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(config.baseUrl());
@@ -43,7 +43,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Вход с неверным паролем - ошибка")
+    @DisplayName("Вход с неверным паролем")
     public void loginWithWrongPasswordShowsError() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(config.baseUrl());
@@ -58,7 +58,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Выход возвращает на страницу входа")
+    @DisplayName("Выход с аккаунта")
     public void logoutReturnsToLoginPage() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(config.baseUrl());
@@ -78,13 +78,13 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Пустая форма не отправляется")
+    @DisplayName("Отправка пустой формы авторизации")
     public void emptyFormDoesNotSubmit() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(config.baseUrl());
         loginPage.submit();
 
         Assertions.assertTrue(driver.getCurrentUrl().contains("/login"),
-                "Пустая форма не должна отправляться");
+                "После отправки пустой формы пользователь должен остаться на странице входа");
     }
 }

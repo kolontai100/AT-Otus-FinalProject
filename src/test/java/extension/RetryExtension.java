@@ -1,5 +1,6 @@
 package extension;
 
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 import org.apache.logging.log4j.LogManager;
@@ -12,7 +13,7 @@ import org.opentest4j.TestAbortedException;
 public class RetryExtension implements InvocationInterceptor {
 
     private static final Logger log = LogManager.getLogger(RetryExtension.class);
-    private static final int MAX_ATTEMPTS = 3;
+    private static final int MAX_ATTEMPTS = 2;
 
     @Override
     public void interceptTestMethod(Invocation<Void> invocation,
@@ -21,11 +22,27 @@ public class RetryExtension implements InvocationInterceptor {
         Throwable lastFailure = null;
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             try {
-                invocation.proceed();
+                if (attempt == 1) {
+                    invocation.proceed();
+                } else {
+                    invocationContext.getExecutable()
+                            .invoke(invocationContext.getTarget().orElse(null),
+                                    invocationContext.getArguments().toArray());
+                }
                 return;
-            } catch (TestAbortedException e) {
-                throw e;
+            } catch (InvocationTargetException e) {
+                lastFailure = e.getCause();
+                if (lastFailure instanceof TestAbortedException) {
+                    throw lastFailure;
+                }
+                if (attempt < MAX_ATTEMPTS) {
+                    log.warn("Тест «{}» провалился (попытка {} из {}), повторяю",
+                            extensionContext.getDisplayName(), attempt, MAX_ATTEMPTS);
+                }
             } catch (Throwable t) {
+                if (t instanceof TestAbortedException) {
+                    throw t;
+                }
                 lastFailure = t;
                 if (attempt < MAX_ATTEMPTS) {
                     log.warn("Тест «{}» провалился (попытка {} из {}), повторяю",
