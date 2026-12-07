@@ -55,11 +55,11 @@ public abstract class BaseTest {
                     .until(ExpectedConditions.presenceOfElementLocated(
                             wishlistsPage.listCard(createdListName)));
             wishlistsPage.deleteList(createdListName);
-            log.info("Постусловие: удалён тестовый список «{}»", createdListName);
+            log.info("Постусловие: удалён тестовый список \"{}\"", createdListName);
         } catch (TimeoutException e) {
-            log.info("Постусловие: список «{}» уже удалён, чистить нечего", createdListName);
+            log.info("Постусловие: список \"{}\" уже удалён, чистить нечего", createdListName);
         } catch (Exception e) {
-            log.warn("Постусловие: не удалось удалить тестовый список «{}»: {}",
+            log.warn("Постусловие: не удалось удалить тестовый список \"{}\": {}",
                     createdListName, e.getMessage());
         }
     }

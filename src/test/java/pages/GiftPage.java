@@ -7,6 +7,10 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
+/**
+ * Детальная страница списка желаний: добавление подарков,
+ * резервирование и удаление списка.
+ */
 public class GiftPage {
 
     private final WebDriver driver;
@@ -27,10 +31,16 @@ public class GiftPage {
         this.driver = driver;
     }
 
+    /**
+     * Открывает детальную страницу списка по его uuid.
+     */
     public void open(String baseUrl, String listUuid) {
         driver.get(baseUrl + "/wishlists/" + listUuid);
     }
 
+    /**
+     * Открывает модальное окно добавления подарка и ждёт его появления.
+     */
     public void openAddModal() {
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(addGiftButton));
@@ -39,14 +49,26 @@ public class GiftPage {
                 .until(ExpectedConditions.visibilityOfElementLocated(modal));
     }
 
+    /**
+     * Нажимает кнопку отправки модального окна добавления подарка.
+     */
     public void submitModal() {
         driver.findElement(submitButtonInModal).click();
     }
 
+    /**
+     * Проверяет, что модальное окно добавления подарка открыто.
+     *
+     * @return true, если модальное окно отображается, иначе false
+     */
     public boolean isModalDisplayed() {
         return driver.findElement(modal).isDisplayed();
     }
 
+    /**
+     * Добавляет подарок через модальное окно. Пустые необязательные
+     * поля (цена, ссылки) пропускаются. Дожидается закрытия модального окна.
+     */
     public void addGift(String name, String description, String price, String storeUrl, String imageUrl) {
         openAddModal();
         driver.findElement(nameInputInModal).sendKeys(name);
@@ -65,12 +87,18 @@ public class GiftPage {
                 .until(ExpectedConditions.invisibilityOfElementLocated(modal));
     }
 
+    /**
+     * Удаляет текущий список кнопкой "Удалить список".
+     */
     public void deleteList() {
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(deleteListButton));
         driver.findElement(deleteListButton).click();
     }
 
+    /**
+     * Возвращает локатор кнопки "Зарезервировать" у подарка с заданным названием.
+     */
     public By reserveButton(String giftName) {
         return By.xpath(
                 "//div[contains(@class,'card-body')][.//div[contains(@class,'card-title')"
@@ -78,6 +106,9 @@ public class GiftPage {
                         + "//button[text()='Зарезервировать']");
     }
 
+    /**
+     * Возвращает локатор кнопки "Снять резерв" у подарка с заданным названием.
+     */
     public By unreserveButton(String giftName) {
         return By.xpath(
                 "//div[contains(@class,'card-body')][.//div[contains(@class,'card-title')"
@@ -85,10 +116,16 @@ public class GiftPage {
                         + "//button[text()='Снять резерв']");
     }
 
+    /**
+     * Возвращает локатор подписи "Подарок зарезервирован".
+     */
     public By reservedMark() {
         return By.xpath("//small[text()='Подарок зарезервирован']");
     }
 
+    /**
+     * Резервирует подарок с заданным названием.
+     */
     public void reserveGift(String giftName) {
         By button = reserveButton(giftName);
         new WebDriverWait(driver, Duration.ofSeconds(15))
@@ -96,6 +133,9 @@ public class GiftPage {
         driver.findElement(button).click();
     }
 
+    /**
+     * Снимает резерв с подарка с заданным названием.
+     */
     public void unreserveGift(String giftName) {
         By button = unreserveButton(giftName);
         new WebDriverWait(driver, Duration.ofSeconds(15))
@@ -103,10 +143,16 @@ public class GiftPage {
         driver.findElement(button).click();
     }
 
+    /**
+     * Возвращает локатор карточки подарка по его названию.
+     */
     public By giftCard(String name) {
         return By.xpath("//div[contains(@class,'card-title') and contains(text(),'" + name + "')]");
     }
 
+    /**
+     * Возвращает локатор элемента, содержащего заданный текст ошибки.
+     */
     public By errorText(String text) {
         return By.xpath("//*[contains(normalize-space(.),'" + text + "')]");
     }

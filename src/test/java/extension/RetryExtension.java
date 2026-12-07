@@ -36,7 +36,7 @@ public class RetryExtension implements InvocationInterceptor {
                     throw lastFailure;
                 }
                 if (attempt < MAX_ATTEMPTS) {
-                    log.warn("Тест «{}» провалился (попытка {} из {}), повторяю",
+                    log.warn("Тест \"{}\" провалился (попытка {} из {}), повторяю",
                             extensionContext.getDisplayName(), attempt, MAX_ATTEMPTS);
                 }
             } catch (Throwable t) {
@@ -45,7 +45,7 @@ public class RetryExtension implements InvocationInterceptor {
                 }
                 lastFailure = t;
                 if (attempt < MAX_ATTEMPTS) {
-                    log.warn("Тест «{}» провалился (попытка {} из {}), повторяю",
+                    log.warn("Тест \"{}\" провалился (попытка {} из {}), повторяю",
                             extensionContext.getDisplayName(), attempt, MAX_ATTEMPTS);
                 }
             }
